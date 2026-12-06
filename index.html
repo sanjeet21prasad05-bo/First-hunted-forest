@@ -1,23 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HUNTED CASE FILES</title>
 
     <style>
+        :root {
+            color-scheme: dark;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             background: #050505;
-            color: white;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
             overflow-x: hidden;
+        }
+
+        button,
+        a {
+            font: inherit;
         }
 
         #loading {
@@ -40,9 +52,11 @@
 
         .loaderBar {
             width: 250px;
+            max-width: 80%;
             height: 3px;
             background: #222;
             margin-top: 20px;
+            overflow: hidden;
         }
 
         .loaderBar div {
@@ -59,24 +73,13 @@
         }
 
         @keyframes flicker {
-
-            0%,
-            18%,
-            22%,
-            63%,
-            64%,
-            65%,
-            100% {
+            0%, 18%, 22%, 63%, 64%, 65%, 100% {
                 opacity: 1;
             }
-
-            20%,
-            62% {
+            20%, 62% {
                 opacity: .2;
             }
         }
-
-        /* HEADER */
 
         header {
             height: 80px;
@@ -87,8 +90,7 @@
             justify-content: space-between;
             padding: 0 7%;
             position: fixed;
-            top: 0;
-            width: 100%;
+            inset: 0 0 auto 0;
             z-index: 1000;
             backdrop-filter: blur(10px);
         }
@@ -104,15 +106,14 @@
             color: white;
             text-decoration: none;
             margin-left: 25px;
-            transition: 0.3s;
+            transition: .3s;
         }
 
-        nav a:hover {
+        nav a:hover,
+        nav a:focus-visible {
             color: red;
             text-shadow: 0 0 10px red;
         }
-
-        /* HERO */
 
         .hero {
             min-height: 100vh;
@@ -130,7 +131,7 @@
             position: absolute;
             width: 600px;
             height: 600px;
-            background: rgba(255, 0, 0, 0.08);
+            background: rgba(255, 0, 0, .08);
             border-radius: 50%;
             filter: blur(100px);
             animation: pulse 4s infinite alternate;
@@ -138,9 +139,8 @@
 
         @keyframes pulse {
             from {
-                transform: scale(0.8);
+                transform: scale(.8);
             }
-
             to {
                 transform: scale(1.2);
             }
@@ -178,198 +178,187 @@
             font-size: 18px;
             cursor: pointer;
             border-radius: 5px;
-            transition: 0.4s;
+            transition: .4s;
             box-shadow: 0 0 10px red;
         }
 
-        .enter-btn:hover {
+        .enter-btn:hover,
+        .enter-btn:focus-visible {
             background: red;
             box-shadow: 0 0 20px red, 0 0 50px red;
             transform: scale(1.08);
         }
 
-        /* SKULLS */
-
         .skull {
             position: absolute;
             font-size: 40px;
-            opacity: 0.25;
+            opacity: .25;
             animation: float 8s infinite linear;
         }
 
-        .skull:nth-child(1) {
-            left: 10%;
-            top: 20%;
-        }
-
-        .skull:nth-child(2) {
-            right: 15%;
-            top: 30%;
-            animation-delay: 2s;
-        }
-
-        .skull:nth-child(3) {
-            left: 20%;
-            bottom: 15%;
-            animation-delay: 4s;
-        }
-
-        .skull:nth-child(4) {
-            right: 25%;
-            bottom: 20%;
-            animation-delay: 1s;
-        }
+        .skull:nth-of-type(1) { left: 10%; top: 20%; }
+        .skull:nth-of-type(2) { left: 80%; top: 30%; }
+        .skull:nth-of-type(3) { left: 30%; top: 70%; }
+        .skull:nth-of-type(4) { left: 70%; top: 75%; }
 
         @keyframes float {
-            0% {
-                transform: translateY(0) rotate(0deg);
+            from {
+                transform: translateY(100vh) rotate(0deg);
             }
-
-            50% {
-                transform: translateY(-50px) rotate(180deg);
-            }
-
-            100% {
-                transform: translateY(0) rotate(360deg);
+            to {
+                transform: translateY(-100vh) rotate(360deg);
             }
         }
-
-        /* FOG */
 
         .fog {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 200%;
-            height: 150px;
-            background: rgba(255, 255, 255, 0.04);
-            filter: blur(20px);
-            animation: fogMove 15s linear infinite;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, .03), transparent 70%);
+            animation: fogmove 10s infinite alternate;
         }
 
-        @keyframes fogMove {
+        @keyframes fogmove {
             from {
-                transform: translateX(0);
+                transform: translateX(-20%);
             }
-
             to {
-                transform: translateX(-50%);
+                transform: translateX(20%);
             }
         }
 
-        /* SECTIONS */
-
-        section {
-            padding: 100px 8%;
+        #ghosts {
+            padding: 100px 7%;
             background: #080808;
         }
 
         .title {
             text-align: center;
-            font-size: 42px;
             color: red;
+            font-size: 42px;
             margin-bottom: 50px;
-            text-shadow: 0 0 20px red;
+            text-shadow: 0 0 15px red;
         }
-
-        /* CARDS */
 
         .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
+            gap: 30px;
         }
 
         .card {
-            background: linear-gradient(145deg, #151515, #050505);
-            border: 1px solid #400000;
+            background: linear-gradient(145deg, #120000, #050505);
+            border: 1px solid #500000;
             padding: 30px;
             text-align: center;
-            border-radius: 10px;
-            transition: 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 3px;
-            background: red;
-            box-shadow: 0 0 20px red;
-            transition: 0.5s;
-        }
-
-        .card:hover::before {
-            left: 0;
+            transition: .4s;
+            box-shadow: 0 0 15px rgba(255, 0, 0, .05);
         }
 
         .card:hover {
             transform: translateY(-10px);
             border-color: red;
-            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+            box-shadow: 0 0 25px rgba(255, 0, 0, .4);
         }
 
-        .card .icon {
+        .icon {
             font-size: 55px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .card h3 {
             color: red;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .card p {
             color: #aaa;
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         .crime-file-btn {
-            position: relative;
-            z-index: 2;
-            margin-top: 22px;
-            padding: 12px 20px;
-            width: 100%;
-            border: 1px solid #ff2020;
-            border-radius: 4px;
-            background: linear-gradient(135deg, #190000, #050505);
-            color: #ff3b3b;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 2px;
+            margin-top: 20px;
+            border: 1px solid red;
+            background: black;
+            color: white;
+            padding: 10px 18px;
             cursor: pointer;
-            transition: .25s ease;
+            transition: .3s;
         }
 
         .crime-file-btn:hover,
         .crime-file-btn:focus-visible {
-            background: #d90000;
-            color: #fff;
-            box-shadow: 0 0 12px #f00, 0 0 28px rgba(255, 0, 0, .45);
-            transform: translateY(-2px);
-            outline: none;
+            background: red;
+            box-shadow: 0 0 15px red;
         }
 
-        .crime-file-btn:active {
-            transform: scale(.98);
+        #warning {
+            padding: 100px 7%;
         }
 
-        /* CASE MODAL - FIT ON SAME SCREEN */
+        .warning {
+            margin-top: 70px;
+            padding: 35px;
+            border: 2px solid red;
+            background: rgba(100, 0, 0, .15);
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 0, 0, .2);
+        }
+
+        .warning h2 {
+            color: red;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .sound-btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            border: 1px solid red;
+            background: black;
+            color: red;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .sound-btn:hover,
+        .sound-btn:focus-visible {
+            background: red;
+            color: white;
+            box-shadow: 0 0 20px red;
+        }
+
+        footer {
+            background: black;
+            border-top: 1px solid #400000;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        footer span {
+            color: red;
+        }
+
+        .cursor {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 0, 0, .12), transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
 
         .crime-modal {
             display: none;
             position: fixed;
             inset: 0;
-            z-index: 20000;
-            padding: 12px;
-            background: rgba(0, 0, 0, .92);
+            z-index: 2000;
+            background: rgba(0, 0, 0, .88);
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            padding: 20px;
         }
 
         .crime-modal.is-open {
@@ -377,18 +366,15 @@
         }
 
         .crime-modal-panel {
-            width: min(620px, 100%);
-            max-height: calc(100vh - 24px);
-            max-height: calc(100dvh - 24px);
-            overflow: hidden;
             position: relative;
-            padding: 22px 26px;
-            background: linear-gradient(145deg, #150000, #050505 70%);
-            border: 1px solid #ff2020;
-            box-shadow: 0 0 25px rgba(255, 0, 0, .35);
-            color: #ddd;
-            display: flex;
-            flex-direction: column;
+            width: min(720px, 100%);
+            max-height: calc(100vh - 40px);
+            max-height: calc(100dvh - 40px);
+            overflow-y: auto;
+            border: 2px solid #9d0000;
+            background: linear-gradient(145deg, #180000, #090909);
+            padding: 28px;
+            box-shadow: 0 0 40px rgba(255, 0, 0, .35);
         }
 
         .crime-modal-kicker {
@@ -396,21 +382,12 @@
             font-size: 10px;
             letter-spacing: 3px;
             margin-bottom: 8px;
-            flex-shrink: 0;
         }
 
         .crime-modal-panel h2 {
             color: #fff;
             font-size: clamp(21px, 4vw, 30px);
             margin: 0 35px 12px 0;
-            flex-shrink: 0;
-        }
-
-        /* CASE REPORT CONTENT */
-
-        #crimeModalContent {
-            overflow: hidden;
-            flex-shrink: 1;
         }
 
         .crime-modal-panel p {
@@ -439,7 +416,8 @@
             z-index: 5;
         }
 
-        .crime-modal-close:hover {
+        .crime-modal-close:hover,
+        .crime-modal-close:focus-visible {
             background: #d90000;
         }
 
@@ -450,10 +428,7 @@
             color: #ff3434;
             font-size: 9px;
             letter-spacing: 1.5px;
-            flex-shrink: 0;
         }
-
-        /* DETAIL CASE REPORT BUTTON */
 
         .detail-report-btn {
             display: block;
@@ -469,360 +444,156 @@
             letter-spacing: 2px;
             cursor: pointer;
             transition: .3s;
-            flex-shrink: 0;
         }
 
-        .detail-report-btn:hover {
+        .detail-report-btn:hover,
+        .detail-report-btn:focus-visible {
             background: red;
             box-shadow: 0 0 15px red, 0 0 30px rgba(255, 0, 0, .4);
             transform: translateY(-2px);
         }
 
-        /* WARNING */
-
-        .warning {
-            margin-top: 70px;
-            padding: 35px;
-            border: 2px solid red;
-            background: rgba(100, 0, 0, 0.15);
-            text-align: center;
-            box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
-        }
-
-        .warning h2 {
-            color: red;
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-
-        /* SOUND BUTTON */
-
-        .sound-btn {
-            margin-top: 30px;
-            padding: 12px 25px;
-            border: 1px solid red;
-            background: black;
-            color: red;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .sound-btn:hover {
-            background: red;
-            color: white;
-            box-shadow: 0 0 20px red;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: black;
-            border-top: 1px solid #400000;
-            text-align: center;
-            padding: 30px;
-            color: #777;
-        }
-
-        footer span {
-            color: red;
-        }
-
-        /* CURSOR */
-
-        .cursor {
-            position: fixed;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(255, 0, 0, 0.12), transparent 70%);
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: 9999;
-        }
-
-        /* MOBILE */
-
-        @media(max-width: 700px) {
+        @media (max-width: 700px) {
             header {
                 padding: 0 20px;
             }
-
             .logo {
                 font-size: 17px;
             }
-
             nav a {
                 margin-left: 8px;
                 font-size: 13px;
             }
-
             .hero h1 {
                 font-size: 50px;
             }
-
-            .hero p {
+            .hero p,
+            .title {
                 font-size: 16px;
             }
-
             .title {
                 font-size: 32px;
             }
-
             .crime-modal {
                 padding: 10px;
             }
-
             .crime-modal-panel {
-                width: 100%;
                 max-height: calc(100vh - 20px);
                 max-height: calc(100dvh - 20px);
                 padding: 19px 16px;
             }
-
-            .crime-modal-panel h2 {
-                font-size: 22px;
-                margin-bottom: 9px;
-            }
-
-            .crime-modal-panel p {
-                font-size: 12px;
-                line-height: 1.4;
-                margin: 6px 0;
-            }
-
-            .crime-modal-kicker {
-                font-size: 9px;
-                letter-spacing: 2px;
-            }
-
-            .detail-report-btn {
-                padding: 11px;
-                font-size: 11px;
-            }
-
-            .crime-modal-footer {
-                font-size: 8px;
-            }
-
-            .loaderText {
-                font-size: 15px;
-                letter-spacing: 3px;
-                text-align: center;
-            }
         }
 
-        /* SMALL HEIGHT SCREENS */
-
-        @media(max-height: 600px) {
-            .crime-modal-panel {
-                padding: 12px 20px;
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
             }
-
-            .crime-modal-kicker {
-                margin-bottom: 5px;
-            }
-
-            .crime-modal-panel h2 {
-                font-size: 21px;
-                margin-bottom: 6px;
-            }
-
-            .crime-modal-panel p {
-                font-size: 11px;
-                line-height: 1.3;
-                margin: 4px 0;
-            }
-
-            .detail-report-btn {
-                margin-top: 8px;
-                padding: 9px;
-            }
-
-            .crime-modal-footer {
-                margin-top: 8px;
-                padding-top: 7px;
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
             }
         }
     </style>
 </head>
 
 <body>
-
-    <!-- LOADING -->
-
-    <div id="loading">
+    <div id="loading" aria-label="Loading Hunted Case Files">
         <div class="loaderText">LOADING HUNTED CASE FILES...</div>
-        <div class="loaderBar">
-            <div></div>
-        </div>
+        <div class="loaderBar"><div></div></div>
     </div>
 
-    <!-- CURSOR -->
-
-    <div class="cursor" id="cursor"></div>
-
-    <!-- HEADER -->
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
 
     <header>
         <div class="logo">☠ HUNTED REPORTS ☠</div>
-
-        <nav>
+        <nav aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#ghosts">Details</a>
             <a href="#warning">Warning</a>
         </nav>
     </header>
 
-    <!-- HERO -->
+    <main>
+        <section class="hero" id="home">
+            <div class="skull" aria-hidden="true">💀</div>
+            <div class="skull" aria-hidden="true">☠️</div>
+            <div class="skull" aria-hidden="true">💀</div>
+            <div class="skull" aria-hidden="true">☠️</div>
 
-    <section class="hero" id="home">
-
-        <div class="skull">💀</div>
-        <div class="skull">☠️</div>
-        <div class="skull">💀</div>
-        <div class="skull">☠️</div>
-
-        <div class="hero-content">
-            <h1>HUNTED CASE FILES</h1>
-
-            <p>
-                Available <span class="danger">HUNTED FILES</span>
-                on the Internet...
-            </p>
-
-            <button class="enter-btn" onclick="enterWorld()">
-                ENTER IF YOU DARE
-            </button>
-
-            <br>
-
-            <button class="sound-btn" onclick="playHorrorSound()">
-                🔊 MAKE SOME NOISE
-            </button>
-        </div>
-
-        <div class="fog"></div>
-    </section>
-
-    <!-- GHOST SECTION -->
-
-    <section id="ghosts">
-
-        <h2 class="title">☠ HUNTED FILES ☠</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <div class="icon">👻</div>
-                <h3>CITY REPORT</h3>
-                <p>A mysterious spirit that appears when darkness completely surrounds you.</p>
-                <button class="crime-file-btn" onclick="openCrimeFile('THE GHOST')">
-                    OPEN CASE FILES
-                </button>
+            <div class="hero-content">
+                <h1>HUNTED CASE FILES</h1>
+                <p>Available <span class="danger">HUNTED FILES</span> on the Internet...</p>
+                <button class="enter-btn" type="button" onclick="enterWorld()">ENTER IF YOU DARE</button>
+                <br>
+                <button class="sound-btn" type="button" onclick="playHorrorSound()">🔊 MAKE SOME NOISE</button>
             </div>
+            <div class="fog" aria-hidden="true"></div>
+        </section>
 
-            <div class="card">
-                <div class="icon">💀</div>
-                <h3>HOSPITAL REPORTS</h3>
-                <p>The symbol of death and the unknown. Never follow its path.</p>
-                <button class="crime-file-btn" onclick="openCrimeFile('THE SKULL')">
-                    OPEN CASE FILES
-                </button>
+        <section id="ghosts">
+            <h2 class="title">☠ HUNTED FILES ☠</h2>
+            <div class="cards">
+                <article class="card">
+                    <div class="icon">👻</div>
+                    <h3>CITY REPORT</h3>
+                    <p>A mysterious spirit that appears when darkness completely surrounds you.</p>
+                    <button class="crime-file-btn" type="button" onclick="openCrimeFile('THE GHOST')">OPEN CASE FILES</button>
+                </article>
+                <article class="card">
+                    <div class="icon">💀</div>
+                    <h3>HOSPITAL REPORTS</h3>
+                    <p>The symbol of death and the unknown. Never follow its path.</p>
+                    <button class="crime-file-btn" type="button" onclick="openCrimeFile('THE SKULL')">OPEN CASE FILES</button>
+                </article>
+                <article class="card">
+                    <div class="icon">🧟</div>
+                    <h3>VILLAGE REPORTS</h3>
+                    <p>Something moves in the darkness... but nobody knows what it is.</p>
+                    <button class="crime-file-btn" type="button" onclick="openCrimeFile('THE WALKER')">OPEN CASE FILE</button>
+                </article>
+                <article class="card">
+                    <div class="icon">🕷️</div>
+                    <h3>FOREST REPORTS</h3>
+                    <p>You may not see it, but it might already be watching you.</p>
+                    <button class="crime-file-btn" type="button" onclick="openCrimeFile('THE SHADOW')">OPEN CASE FILE</button>
+                </article>
             </div>
+        </section>
 
-            <div class="card">
-                <div class="icon">🧟</div>
-                <h3>VILLAGE REPORTS</h3>
-                <p>Something moves in the darkness... but nobody knows what it is.</p>
-                <button class="crime-file-btn" onclick="openCrimeFile('THE WALKER')">
-                    OPEN CASE FILE
-                </button>
+        <section id="warning">
+            <div class="warning">
+                <h2>⚠ WARNING ⚠</h2>
+                <p>This website contains fictional horror content. Enter the dark world at your own risk...</p>
+                <br>
+                <button class="enter-btn" type="button" onclick="warningMessage()">THANK YOU</button>
             </div>
-
-            <div class="card">
-                <div class="icon">🕷️</div>
-                <h3>FOREST REPORTS</h3>
-                <p>You may not see it, but it might already be watching you.</p>
-                <button class="crime-file-btn" onclick="openCrimeFile('THE SHADOW')">
-                    OPEN CASE FILE
-                </button>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- WARNING -->
-
-    <section id="warning">
-        <div class="warning">
-            <h2>⚠ WARNING ⚠</h2>
-
-            <p>
-                This website contains fictional horror content.
-                Enter the dark world at your own risk...
-            </p>
-
-            <br>
-
-            <button class="enter-btn" onclick="warningMessage()">
-                THANK YOU
-            </button>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
+        </section>
+    </main>
 
     <footer>
         <p>© 2026 <span>RED TIGER</span> | Crime And Horror Website</p>
     </footer>
 
-    <!-- CASE FILE POPUP -->
-
-    <div class="crime-modal" id="crimeModal" role="dialog" aria-modal="true" aria-labelledby="crimeModalTitle"
-        onclick="closeCrimeFileOnBackdrop(event)">
-
+    <div class="crime-modal" id="crimeModal" role="dialog" aria-modal="true" aria-labelledby="crimeModalTitle" onclick="closeCrimeFileOnBackdrop(event)">
         <div class="crime-modal-panel">
-
-            <button class="crime-modal-close" type="button" onclick="closeCrimeFile()" aria-label="Close case file">
-                &times;
-            </button>
-
-            <div class="crime-modal-kicker">
-                RED TIGER // RESTRICTED ARCHIVE
-            </div>
-
+            <button class="crime-modal-close" type="button" onclick="closeCrimeFile()" aria-label="Close case file">&times;</button>
+            <div class="crime-modal-kicker">RED TIGER // RESTRICTED ARCHIVE</div>
             <h2 id="crimeModalTitle">CRIME FILE</h2>
-
             <div id="crimeModalContent"></div>
-
-            <!-- DETAIL CASE REPORT BUTTON -->
-
-            <button class="detail-report-btn" id="detailReportButton" type="button" onclick="openDetailWebsite()">
-                📂 DETAIL CASE REPORT
-            </button>
-
-            <div class="crime-modal-footer">
-                FICTIONAL CASE RECORD // FOR HORROR WEBSITE USE
-            </div>
-
+            <button class="detail-report-btn" id="detailReportButton" type="button" onclick="openDetailWebsite()">📂 DETAIL CASE REPORT</button>
+            <div class="crime-modal-footer">FICTIONAL CASE RECORD // FOR HORROR WEBSITE USE</div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT -->
-
     <script>
-
-        /* LOADING */
-
         window.addEventListener("load", function () {
-            setTimeout(function () {
-                document.getElementById("loading").style.display = "none";
+            window.setTimeout(function () {
+                const loading = document.getElementById("loading");
+                if (loading) loading.style.display = "none";
             }, 3200);
         });
 
-        /* CASE FILE DATABASE */
-
         const crimeFiles = {
-
             "THE GHOST": {
                 id: "GF-001",
                 status: "OPEN — AWAITING REVIEW",
@@ -830,7 +601,6 @@
                 summary: "An unidentified spirit-like figure has been reported in this fictional archive. Witness accounts describe unexplained sounds and brief sightings in dark corridors.",
                 evidence: "Unverified witness accounts; no confirmed photograph; further fictional investigation pending."
             },
-
             "THE SKULL": {
                 id: "SF-002",
                 status: "UNDER REVIEW",
@@ -838,7 +608,6 @@
                 summary: "A skull symbol was found in several fictional case records. Its meaning is unknown, and no verified connection between the reports has been established.",
                 evidence: "Repeated symbol in archived notes; origin unknown; no confirmed link to an individual."
             },
-
             "THE WALKER": {
                 id: "WF-003",
                 status: "OPEN — IDENTITY UNKNOWN",
@@ -846,7 +615,6 @@
                 summary: "A moving figure was reportedly seen crossing an empty street at night. The figure disappeared before it could be identified; the account remains unverified.",
                 evidence: "One fictional witness statement; no verified identity; no confirmed image."
             },
-
             "THE SHADOW": {
                 id: "SH-004",
                 status: "UNCONFIRMED",
@@ -854,42 +622,24 @@
                 summary: "A dark, human-shaped silhouette was described near a window with no visible person nearby. No confirmed evidence has been recorded; this report is fictional.",
                 evidence: "Unverified sighting; no confirmed physical evidence; report requires review."
             }
-
         };
-
-        /* ADD YOUR WEBSITE LINKS HERE */
 
         const detailWebsiteLinks = {
-
             "THE GHOST": "https://sanjeet21prasad05-bo.github.io/Fourth-hunted-city/",
-
             "THE SKULL": "https://sanjeet21prasad05-bo.github.io/Second-hunted-hospital-/",
-
             "THE WALKER": "https://sanjeet21prasad05-bo.github.io/Third-hunted-village/",
-
             "THE SHADOW": "https://sanjeet21prasad05-bo.github.io/First-hunted-forest/"
-
         };
-
-        /* CURRENT OPEN CASE */
 
         let currentCrime = null;
 
-        /* OPEN CASE FILE */
-
         function openCrimeFile(entityName) {
-
             const record = crimeFiles[entityName];
-
             if (!record) return;
 
             currentCrime = entityName;
-
-            document.getElementById("crimeModalTitle").textContent =
-                entityName + " — CASE REPORT";
-
+            document.getElementById("crimeModalTitle").textContent = entityName + " — CASE REPORT";
             const content = document.getElementById("crimeModalContent");
-
             content.replaceChildren();
 
             [
@@ -899,172 +649,93 @@
                 ["CASE SUMMARY", record.summary],
                 ["RECORDED EVIDENCE", record.evidence]
             ].forEach(([label, value]) => {
-
                 const p = document.createElement("p");
-
                 const strong = document.createElement("strong");
-
                 strong.textContent = label + ": ";
-
                 p.appendChild(strong);
-
                 p.appendChild(document.createTextNode(value));
-
                 content.appendChild(p);
-
             });
 
             document.getElementById("crimeModal").classList.add("is-open");
-
             document.body.style.overflow = "hidden";
-
             document.querySelector(".crime-modal-close").focus();
-
         }
 
-        /* DETAIL CASE REPORT BUTTON */
-
         function openDetailWebsite() {
-
             if (!currentCrime) return;
-
             const websiteLink = detailWebsiteLinks[currentCrime];
 
             if (!websiteLink || !websiteLink.trim()) {
-
                 alert("Is case ke liye abhi website link add nahi kiya gaya hai!");
-
                 return;
             }
-
-            window.location.href = websiteLink;
-
+            window.location.assign(websiteLink);
         }
 
-        /* CLOSE MODAL */
-
         function closeCrimeFile() {
-
             document.getElementById("crimeModal").classList.remove("is-open");
-
             document.body.style.overflow = "";
-
             currentCrime = null;
-
         }
 
         function closeCrimeFileOnBackdrop(event) {
-
             if (event.target === document.getElementById("crimeModal")) {
                 closeCrimeFile();
             }
-
         }
 
         document.addEventListener("keydown", function (event) {
-
             if (event.key === "Escape") {
                 closeCrimeFile();
             }
-
         });
 
-        /* ENTER BUTTON */
-
         function enterWorld() {
-
-            alert(
-                "☠️ YOU HAVE ENTERED THE DARK WORLD...\n\n" +
-                "Someone is watching you."
-            );
-
+            alert("☠️ YOU HAVE ENTERED THE DARK WORLD...\n\nSomeone is watching you.");
         }
-
-        /* WARNING BUTTON */
 
         function warningMessage() {
-
-            alert(
-                "👻 THANKING YOU\n\n" +
-                "The darkness has noticed you...\n" +
-                "You visit next time ageain..."
-            );
-
+            alert("👻 THANK YOU\n\nThe darkness has noticed you...\nYou may visit next time.");
         }
 
-        /* HORROR SOUND */
-
         function playHorrorSound() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) {
+                alert("Your browser does not support generated audio.");
+                return;
+            }
 
-            const audioContext = new (
-                window.AudioContext ||
-                window.webkitAudioContext
-            )();
-
+            const audioContext = new AudioContextClass();
             const oscillator = audioContext.createOscillator();
-
             const gain = audioContext.createGain();
 
             oscillator.type = "sawtooth";
-
-            oscillator.frequency.setValueAtTime(
-                90,
-                audioContext.currentTime
-            );
-
-            oscillator.frequency.exponentialRampToValueAtTime(
-                35,
-                audioContext.currentTime + 2
-            );
-
-            gain.gain.setValueAtTime(
-                0.3,
-                audioContext.currentTime
-            );
-
-            gain.gain.exponentialRampToValueAtTime(
-                0.01,
-                audioContext.currentTime + 2
-            );
+            oscillator.frequency.setValueAtTime(90, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(35, audioContext.currentTime + 2);
+            gain.gain.setValueAtTime(.3, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(.01, audioContext.currentTime + 2);
 
             oscillator.connect(gain);
-
             gain.connect(audioContext.destination);
-
             oscillator.start();
-
             oscillator.stop(audioContext.currentTime + 2);
-
             oscillator.onended = function () {
                 audioContext.close();
             };
-
         }
 
-        /* MOUSE RED GLOW */
-
         const cursor = document.getElementById("cursor");
-
-        document.addEventListener("mousemove", function (e) {
-
-            cursor.style.left = e.clientX + "px";
-
-            cursor.style.top = e.clientY + "px";
-
+        document.addEventListener("mousemove", function (event) {
+            cursor.style.left = event.clientX + "px";
+            cursor.style.top = event.clientY + "px";
         });
 
-        /* RANDOM TITLE EFFECT */
-
-        setInterval(function () {
-
-            document.title = Math.random() > 0.5
+        window.setInterval(function () {
+            document.title = Math.random() > .5
                 ? "☠ GHOST WORLD"
                 : "👻 DON'T LOOK BEHIND YOU";
-
         }, 2000);
-
     </script>
-
 </body>
-
-</html
+</html>
