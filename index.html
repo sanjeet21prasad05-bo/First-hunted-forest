@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAUNTED FOREST // RESTRICTED ARCHIVE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Special+Elite&display=swap');
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        /* ================= LOADING ================= */
+
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+
+            background: #000;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loaderText {
+            color: #800000;
+            font-size: 25px;
+            letter-spacing: 7px;
+            animation: flicker 1s infinite;
+        }
+
+        .loaderBar {
+            width: 250px;
+            height: 3px;
+            background: #222;
+            margin-top: 20px;
+        }
+
+        .loaderBar div {
+            width: 0;
+            height: 100%;
+            background: red;
+            animation: load 3s forwards;
+        }
+
+        @keyframes load {
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes flicker {
+
+            0%,
+            18%,
+            22%,
+            63%,
+            64%,
+            65%,
+            100% {
+                opacity: 1;
+            }
+
+            20%,
+            62% {
+                opacity: .2;
+            }
+        }
+
+
+        body {
+            margin: 0;
+            color: #f5e9eb;
+            font-family: 'IBM Plex Mono', monospace;
+            background: radial-gradient(ellipse at 50% 0%, #3b0710 0, #100609 38%, #050405 78%)
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            opacity: .13;
+            background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 0, 30, .08) 4px)
+        }
+
+        header {
+            min-height: 75vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 95px 20px;
+            background: linear-gradient(#08050744, #080507ed), radial-gradient(ellipse, #500814, #16060a 55%, #070506);
+            border-bottom: 1px solid #66111c;
+        }
+
+        .topline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 13px;
+            background: #a00017;
+            color: white;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-family: 'Special Elite', serif;
+            font-size: clamp(38px, 9vw, 90px);
+            margin: 22px 0;
+            text-shadow: 3px 3px #8b0015, 0 0 24px #ff173d88;
+        }
+
+        .subtitle {
+            color: #ff5266;
+            letter-spacing: 3px;
+            font-size: clamp(10px, 2vw, 15px)
+        }
+
+        .hero {
+            max-width: 720px;
+            line-height: 1.9;
+            color: #d0b9bd;
+            font-size: 14px
+        }
+
+        .stamp {
+            display: inline-block;
+            border: 3px solid #ff5266;
+            color: #ff5266;
+            padding: 10px 18px;
+            transform: rotate(-5deg);
+            margin: 20px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .btn {
+            cursor: pointer;
+            border: 1px solid #9e1b30;
+            background: #a5001b;
+            color: #ffe9ec;
+            padding: 11px 15px;
+            /* width: 50%; */
+            font: inherit;
+            font-size: 11px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #260810;
+            border-color: #ff5268;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #090507ef;
+            border-bottom: 1px solid #5c101c;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px
+        }
+
+        nav a {
+            color: #f1dfe2;
+            text-decoration: none;
+            padding: 10px;
+            font-size: 11px;
+        }
+
+        nav a:hover {
+            background: #350711;
+            color: #ff5368;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            padding: 45px 0;
+            border-bottom: 1px dashed #5d111d;
+            scroll-margin-top: 65px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading h2 {
+            font-family: 'Special Elite', serif;
+            color: #ff4058;
+            font-size: clamp(27px, 5vw, 38px);
+            font-weight: 400;
+        }
+
+        .heading p {
+            color: #b9a8ab;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .code {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #ff6576;
+            border: 1px solid #6d1a29;
+            padding: 6px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 16px;
+            text-align: center;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #1b0a0f, #0c0709);
+            border: 1px solid #4c1420;
+            padding: 20px;
+            width: 550px;
+            min-width: 0;
+            height: auto;
+            box-shadow: 0 12px 30px #0008;
+            transition: .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #b30035;
+        }
+
+        .card small {
+            color: #ff6576;
+            letter-spacing: 1px;
+        }
+
+        .emoji {
+            font-size: 34px;
+            margin: 15px 0;
+        }
+
+        .card h3 {
+            font-family: 'Special Elite', serif;
+            color: #ffe5e8;
+            font-size: 22px;
+        }
+
+        .card2 p,
+        .card p,
+        .panel p,
+        .panel li {
+            font-family: Arial, sans-serif;
+            color: #d1bdc1;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .card2 {
+            background: linear-gradient(145deg, #1b0a0f, #0c0709);
+            border: 1px solid #4c1420;
+            padding: 20px;
+            width: 100%;
+            min-width: 0;
+            height: 320px;
+            box-shadow: 0 12px 30px #0008;
+            transition: .25s;
+        }
+
+        .card2:hover {
+            transform: translateY(-4px);
+            border-color: #b30035;
+        }
+
+        .card2 small {
+            color: #ff6576;
+            letter-spacing: 1px;
+        }
+
+        .card2 h3 {
+            font-family: 'Special Elite', serif;
+            color: #ffe5e8;
+            font-size: 22px;
+        }
+
+
+        .status {
+            font-size: 10px;
+            color: #ff6576;
+            border: 1px solid #6d1a29;
+            padding: 5px;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .panel {
+            padding: 25px;
+            border: 1px solid #6b1727;
+            background: linear-gradient(135deg, #240810, #0c0709)
+        }
+
+        .panel h3 {
+            font-family: 'Special Elite', serif;
+            color: #ff4058;
+            font-weight: 400;
+            font-size: 27px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #10080b;
+            font-size: 12px;
+        }
+
+        th,
+        td {
+            border: 1px solid #5d111d;
+            padding: 12px;
+            text-align: center;
+            line-height: 1.6
+        }
+
+        th {
+            background: #350711;
+            color: #ffe5e8;
+        }
+
+        td {
+            color: #d1bdc1;
+        }
+
+        .secret {
+            padding: 14px;
+            background: #240810;
+            border-left: 4px solid #ff4058;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            background: #080507;
+            color: #8e777d;
+            font-size: 10px;
+            line-height: 2
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: #000d;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modalbox {
+            max-width: 825px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #11070a;
+            border: 2px solid #a91a31;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #modalTitle {
+            order: 1;
+        }
+
+        #modalStory {
+            order: 2;
+        }
+
+        #close {
+            order: 3;
+            align-self: flex-start;
+            margin-top: 16px;
+        }
+
+
+
+        .file-topline {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #702032;
+            color: #ff7888;
+            font-size: 10px;
+            letter-spacing: 1.3px
+        }
+
+        .file-topline span {
+            border: 1px solid #e13b52;
+            padding: 5px 8px;
+            white-space: nowrap
+        }
+
+        .case-file-content {
+            display: grid;
+            gap: 12px
+        }
+
+        .case-file-banner {
+            padding: 12px 14px;
+            background: linear-gradient(90deg, #3a0712, #17080c);
+            border-left: 3px solid #ff4058;
+            color: #f4dfe3;
+            line-height: 1.7;
+            font: 13px Arial, sans-serif
+        }
+
+        .case-file-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px
+        }
+
+        .case-file-field {
+            background: #1a0a0f;
+            border: 1px solid #51202b;
+            padding: 12px;
+            min-width: 0
+        }
+
+        .case-file-field h4 {
+            margin: 0 0 7px;
+            color: #ff6576;
+            font: 11px 'IBM Plex Mono', monospace;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .case-file-field p {
+            margin: 0;
+            color: #e0cdd1;
+            font: 13px/1.7 Arial, sans-serif
+        }
+
+        .case-file-footer {
+            padding-top: 10px;
+            border-top: 1px dashed #69202d;
+            color: #ff7888;
+            font-size: 10px;
+            letter-spacing: 1px
+        }
+
+        @media(max-width:600px) {
+            .case-file-grid {
+                grid-template-columns: 1fr
+            }
+
+            .modalbox {
+                width: 100%;
+                padding: 16px
+            }
+        }
+
+        .modalbox h2 {
+            font-family: 'Special Elite', serif;
+            color: #ff4058
+        }
+
+        .modalbox p {
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+            color: #e0cdd1
+        }
+
+        .backtop {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            background: #9e0019;
+            color: white;
+            border: 1px solid #ff5268;
+            padding: 12px;
+            z-index: 8;
+        }
+
+        @media(max-width:650px) {
+            .feature {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                padding: 8px;
+                font-size: 9px;
+            }
+
+            main {
+                padding: 8px;
+            }
+
+            table {
+                font-size: 10px;
+            }
+
+            th,
+            td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOADING -->
+
+    <div id="loading">
+
+        <div class="loaderText">
+            LOADING...
+        </div>
+
+        <div class="loaderBar">
+            <div></div>
+        </div>
+
+    </div>
+
+    <header id="top">
+        <div class="topline">✦ HAUNTED FOREST // RESTRICTED WOODLAND ARCHIVE ✦</div>
+        <h1> FOREST REPORTS </h1>
+        <div class="subtitle">FORBIDDEN TREES • DETECTS SUSPICIOUS ACTIVITY • MIDNIGHT WHISPERS</div>
+        <p class="hero">
+            A Haunted Forest is a mysterious and frightening forest that is believed to be inhabited by ghosts, evil
+            spirits, and supernatural creatures. People who enter such forests may hear strange whispers, see mysterious
+            shadows between the trees, or notice glowing eyes watching them from the darkness. Some legends describe
+            abandoned cabins, disappearing pathways, haunted lakes, and strange lights that appear at midnight and
+            suddenly vanish.
+        </p>
+        <div class="stamp">DO NOT ENTER HUNTED FOREST</div>
+        <br>
+        <a class="btn" href="#cases">ENTER FOREST ARCHIVE ↓</a>
+    </header>
+
+    <nav>
+        <a href="#cases">INCIDENT FILES</a>
+        <a href="#history">FOREST HISTORY</a>
+        <a href="#nightlog">MIDNIGHT LOG</a>
+        <a href="#zones">FORBIDDEN ZONES</a>
+        <a href="#survival">SURVIVAL GUIDE</a>
+    </nav>
+
+    <main>
+        <section id="cases">
+            <div class="heading">
+                <span class="code">FORM AK-1246 / ACTIVE ARCHIVE</span>
+                <h2>FOREST INCIDENT FILES</h2>
+                <p>
+                    The forest becomes especially terrifying at night when thick fog covers the ground, branches move in
+                    the wind, and unknown sounds echo through the trees. Many horror stories warn travelers not to
+                    follow strange voices or lights deep into the forest because they may lose their way and never
+                    return. Haunted forests are popular in horror stories, movies, and folklore, but there is no
+                    reliable scientific evidence that ghosts inhabit them.
+                </p>
+            </div>
+        </section>
+
+        <section id="cases">
+
+            <div class="grid">
+                <article class="card">
+                    <small> // CASE AK-01 // </small>
+                    <div class="emoji">🌲</div>
+                    <h3>The Whispering Trees</h3>
+                    <p>
+                        The Whispering Trees is a mysterious place deep inside a haunted forest, where trees are
+                        believed to whisper strange words to people who pass by. Visitors often describe hearing faint
+                        voices, unusual sounds, and whispers even when there is no wind.
+                    </p>
+                    <span class="status">UNRESOLVED</span>
+                    <button class="btn details" data-title="The Whispering Trees"
+                        data-story="According to horror legends, the Whispering Trees become especially frightening after midnight. Their branches sway slowly, and strange voices seem to come from every direction. Some stories claim that the trees remember everyone who has entered the forest and whisper the names of lost travelers in the darkness. People say that if someone follows these mysterious voices, they may wander deeper into the forest and lose their way. Shadows move between the trunks, leaves rustle without warning, and distant cries echo through the silence. Some explorers have reported seeing strange figures standing behind the trees, only for them to disappear when approached. The most terrifying legend says that one particular tree whispers directly into the ears of visitors, revealing secrets about their past before guiding them toward an unknown destination. However, these tales belong to horror folklore, and there is no scientific evidence that trees can whisper supernatural messages.">OPEN
+                        FILE</button>
+                </article>
+
+                <br>
+
+                <article class="card">
+                    <small> // CASE AK-02 // </small>
+                    <div class="emoji">🌑</div>
+                    <h3>The Blackwater Lake</h3>
+                    <p>The Blackwater Lake is a mysterious and terrifying lake hidden deep inside a haunted forest. Its
+                        water appears completely black, and thick fog often covers its surface, making it difficult to
+                        see what lies beneath. According to local legends, strange sounds can be heard near the lake
+                        after midnight.</p>
+                    <span class="status">UNVERIFIED</span>
+                    <button class="btn details" data-title="The Blackwater Lake"
+                        data-story="According to horror stories, the Blackwater Lake hides dark secrets beneath its silent surface. People believe that anyone who approaches the lake at night may see strange shadows moving underwater, even when the water is perfectly still. Some legends describe a mysterious figure standing in the middle of the lake, staring silently toward the shore before disappearing into the darkness. Travelers have reported hearing distant screams, whispers, and the sound of someone calling their names from beneath the water. An old legend claims that a small village once stood near the lake, but after a mysterious disaster, the entire settlement disappeared beneath the water. On moonless nights, some people say they can see faint lights glowing deep below the surface, as if the lost village is still alive underwater. The most frightening tale warns visitors never to look into the lake for too long, because they may see a shadow behind their reflection that does not belong to them. These stories make the Blackwater Lake a popular subject of horror fiction and supernatural legends, although there is no scientific evidence that these mysterious events are real.">OPEN
+                        FILE</button>
+                </article>
+
+                <br>
+
+                <article class="card">
+                    <small> // CASE AK-03 // </small>
+                    <div class="emoji">🏚️</div>
+                    <h3>The Cabin at Mile 13</h3>
+                    <p>The Cabin at Mile 13 is a mysterious, abandoned wooden cabin hidden deep inside a haunted forest.
+                        Surrounded by tall trees, thick fog, and darkness, the cabin is known in horror legends for its
+                        strange noises, flickering lights, and frightening atmosphere.</p>
+                    <span class="status">WITNESS REPORTS</span>
+                    <button class="btn details" data-title="The Cabin at Mile 13"
+                        data-story="According to local horror stories, the Cabin at Mile 13 was once occupied by a lonely man who disappeared under mysterious circumstances. After his disappearance, travelers began reporting strange activities around the cabin, especially after midnight. Some claimed to see a dim light glowing through its broken windows, even when nobody was supposed to be inside. Others reported hearing footsteps on the wooden floor, doors opening by themselves, and a faint knocking sound coming from the walls. The most terrifying legend says that anyone who enters the cabin may hear a voice whispering their name from an empty room. Inside, dusty furniture, broken mirrors, old photographs, and mysterious symbols cover the walls. Some stories describe a locked basement where strange sounds can be heard beneath the floorboards. Travelers also claim that the road leading to Mile 13 sometimes seems to change direction, making it difficult to leave the forest. According to the legend, the cabin hides a dark secret connected to the disappearance of several visitors. Although these stories create a frightening atmosphere, the Cabin at Mile 13 is a fictional horror setting rather than a verified supernatural location.">OPEN
+                        FILE</button>
+                </article>
+
+                <br>
+
+                <article class="card">
+                    <small> // CASE AK-04 // </small>
+                    <div class="emoji">🪦</div>
+                    <h3>The Faceless Watcher</h3>
+                    <p>The Faceless Watcher is a mysterious and terrifying creature said to roam the darkest parts of a
+                        haunted forest. It appears as a tall, shadowy figure with no eyes, nose, or mouth, silently
+                        watching anyone who enters its territory.</p>
+                    <span class="status">IDENTITY UNKNOWN</span>
+                    <button class="btn details" data-title="The Faceless Watcher"
+                        data-story="According to horror legends, the Faceless Watcher appears between the trees after sunset, standing perfectly still and observing travelers from a distance. People say that whenever someone notices the creature and tries to approach it, the figure suddenly disappears into the darkness. Some stories describe it wearing an old, torn coat, while its pale, featureless head reflects the faint moonlight. The most frightening part of the legend is that the creature never makes a sound, yet people often feel as if someone is following them. Travelers claim that they sometimes see the figure standing behind them in reflections or notice its silhouette appearing closer every time they look away. According to one legend, the Faceless Watcher chooses a person who enters the forest alone and silently follows them until they reach the edge of the woods. Others believe it protects an ancient secret hidden deep within the forest and frightens away anyone who comes too close. Its true identity and purpose remain unknown in these fictional tales, making it one of the most mysterious and frightening figures in haunted forest stories.">OPEN
+                        FILE</button>
+                </article>
+
+                <br>
+
+                <article class="card">
+                    <small> // CASE AK-05 // </small>
+                    <div class="emoji">🌫️</div>
+                    <h3>The Vanishing Path</h3>
+                    <p>The Vanishing Path is a mysterious trail hidden deep inside a haunted forest. According to horror
+                        legends, the path appears normal during the day but changes its direction or disappears
+                        completely after sunset, leaving travelers lost among the dark trees.</p>
+                    <span class="status">UNRESOLVED</span>
+                    <button class="btn details" data-title="The Vanishing Path"
+                        data-story="According to local legends, the Vanishing Path is cursed and traps anyone who dares to follow it after midnight. Travelers claim that they have walked along the same trail for hours, only to find themselves returning to the exact place where they started. Strange fog covers the ground, tree branches seem to move on their own, and mysterious footsteps follow anyone walking alone. Some stories describe old wooden signs pointing in opposite directions, while distant lanterns appear between the trees and disappear whenever someone approaches them. The most frightening legend says that the path sometimes reveals a narrow passage leading deeper into the forest, where abandoned houses and forgotten graves can be found. People who follow this passage are said to hear whispers calling them by name and see shadowy figures standing at the edge of the trail. According to one tale, the only way to escape is to ignore every strange sound and continue walking toward the first light of dawn. However, the path may change again before the traveler reaches safety. These terrifying stories make the Vanishing Path a popular fictional mystery in haunted forest tales, symbolizing the fear of becoming lost in an unknown and dangerous place.">OPEN
+                        FILE</button>
+                </article>
+
+                <br>
+
+                <article class="card">
+                    <small> // CASE AK-06 // </small>
+                    <div class="emoji">🕯️</div>
+                    <h3>The Midnight Lantern</h3>
+                    <p>The Midnight Lantern is a mysterious glowing lantern believed to appear deep inside a haunted
+                        forest at midnight. According to horror legends, it floats between the trees, illuminating a
+                        narrow path that seems to lead toward an unknown destination.</p>
+                    <span class="status">UNCONFIRMED</span>
+                    <button class="btn details" data-title="The Midnight Lantern"
+                        data-story="According to local legends, the Midnight Lantern appears only on the darkest nights, when the forest is covered in thick fog and silence surrounds the trees. Its pale, flickering light moves slowly through the woods, as if someone invisible is carrying it. Travelers who see the lantern often believe it will guide them safely out of the forest, but the truth is far more frightening in these stories. The lantern sometimes leads people deeper into the woods, toward abandoned cabins, forgotten graves, and places that do not appear on any map. Some tales describe a mysterious figure dressed in black, holding the lantern without showing its face. Whenever someone tries to approach the figure, the light suddenly goes out, leaving the traveler surrounded by complete darkness. Others claim that the lantern can be seen moving across the surface of Blackwater Lake before vanishing beneath the water. The most terrifying legend says that anyone who follows the lantern must discover the secret behind its mysterious glow before sunrise, or remain lost in the forest forever. These stories make the Midnight Lantern a fascinating symbol of mystery, fear, and the dangers of following the unknown in fictional haunted forest legends.">OPEN
+                        FILE</button>
+                </article>
+            </div>
+        </section>
+
+        <section id="history">
+            <div class="heading"><span class="code">FORM HF-ORIGIN</span>
+                <h2>THE FOREST THAT FORGOT TIME</h2>
+            </div>
+            <div class="feature">
+                <div class="panel">
+                    <h3>Primary Incident: The Missing Dawn</h3>
+                    <p>According to the fictional archive, a group of explorers entered the forest just before sunset.
+                        Their watches stopped at 3:17 AM, but the sky never became bright.</p>
+                    <p>When the explorers finally found the road, their calendars showed a date thirteen days later.</p>
+                    <button class="btn" id="reveal">REVEAL CLASSIFIED NOTE</button>
+                    <p class="secret" id="secret" hidden>CLASSIFIED NOTE: The oldest tree in the forest is said to have
+                        thirteen rings that appear only under moonlight. At its base, a wooden sign reads: “YOU HAVE
+                        BEEN HERE BEFORE.” Fictional horror legend.</p>
+                </div>
+                <div class="panel" style="display:flex;align-items:center;justify-content:center;text-align:center">
+                    <div class="stamp">FOREST FILE<br>RESTRICTED<br><br>CASE HF-001</div>
+                </div>
+            </div>
+            <br>
+            <table>
+                <tr>
+                    <th>CASE ID</th>
+                    <th>LOCATION</th>
+                    <th>INCIDENT</th>
+                    <th>STATUS</th>
+                </tr>
+                <tr>
+                    <td>HF-001</td>
+                    <td>North Trail</td>
+                    <td>Voices from trees</td>
+                    <td>UNRESOLVED</td>
+                </tr>
+                <tr>
+                    <td>HF-002</td>
+                    <td>Blackwater Lake</td>
+                    <td>Impossible reflection</td>
+                    <td>UNVERIFIED</td>
+                </tr>
+                <tr>
+                    <td>HF-003</td>
+                    <td>Mile 13</td>
+                    <td>Vanishing cabin</td>
+                    <td>ARCHIVED</td>
+                </tr>
+                <tr>
+                    <td>HF-004</td>
+                    <td>Old Cemetery</td>
+                    <td>Faceless figure</td>
+                    <td>UNKNOWN</td>
+                </tr>
+                <tr>
+                    <td>HF-005</td>
+                    <td>Lost Trail</td>
+                    <td>Repeating forest path</td>
+                    <td>UNRESOLVED</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="nightlog">
+            <div class="heading"><span class="code">FORM HF-LOG</span>
+                <h2>MIDNIGHT FOREST LOG</h2>
+                <p>Reconstructed timeline from the night of the missing dawn.</p>
+            </div>
+            <table>
+                <tr>
+                    <th>TIME</th>
+                    <th>RECORDED EVENT</th>
+                    <th>RANGER REMARK</th>
+                </tr>
+                <tr>
+                    <td>21:10</td>
+                    <td>Unidentified lights seen beyond North Trail.</td>
+                    <td>No campsite registered.</td>
+                </tr>
+                <tr>
+                    <td>23:45</td>
+                    <td>Three bell sounds heard near Blackwater Lake.</td>
+                    <td>No bell listed on forest maps.</td>
+                </tr>
+                <tr>
+                    <td>01:20</td>
+                    <td>Footsteps followed a ranger along the trail.</td>
+                    <td>No second set of tracks found.</td>
+                </tr>
+                <tr>
+                    <td>02:40</td>
+                    <td>A red lantern appeared beside the watchtower.</td>
+                    <td>Area was empty on arrival.</td>
+                </tr>
+                <tr>
+                    <td>03:17</td>
+                    <td>All watches stopped at the same time.</td>
+                    <td>Thirteen days missing from one journal.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="zones">
+            <div class="heading"><span class="code">FORM HF-LOC</span>
+                <h2><u>FORBIDDEN FOREST ZONES</u></h2>
+                <p>Explore the fictional places connected to the archive's strange reports.</p>
+            </div>
+            <div class="grid">
+                <article class="card2">
+                    <div class="emoji">🌳</div>
+                    <h3>The Crooked Grove</h3>
+                    <p>Trees bend toward the centre of a clearing, even when the wind blows the other way.</p><button
+                        class="btn details" data-title="The Crooked Grove"
+                        data-story="The grove is silent except for a low creaking sound. Every tree leans toward an empty stone chair in the centre. The chair is always warm. Fictional setting.">VIEW
+                        FILE</button>
+                </article>
+                <article class="card2">
+                    <div class="emoji">🌊</div>
+                    <h3>Blackwater Lake</h3>
+                    <p>A still lake that reflects strange skies and unfamiliar silhouettes.</p><button
+                        class="btn details" data-title="Blackwater Lake"
+                        data-story="The lake reflects stars that are not visible in the real sky. A second shoreline appears in the water, and a lantern moves across it without touching the surface. Fictional legend.">VIEW
+                        FILE</button>
+                </article>
+                <article class="card2">
+                    <div class="emoji">🏚️</div>
+                    <h3>The Abandoned Cabin</h3>
+                    <p>A cabin whose windows glow despite having no power or nearby road.</p><button class="btn details"
+                        data-title="The Abandoned Cabin"
+                        data-story="The cabin appears in different clearings on different nights. Its door is always unlocked, and a fresh cup of tea sits on the table. Fictional horror.">VIEW
+                        FILE</button>
+                </article>
+
+                <article class="card2">
+                    <div class="emoji">🪦</div>
+                    <h3>The Old Cemetery</h3>
+                    <p>Weathered gravestones with names that seem to change between visits.</p><button
+                        class="btn details" data-title="The Old Cemetery"
+                        data-story="The oldest gravestone has no date, only the words 'NOT YET'. Fog gathers around it even on warm evenings. Fictional story.">VIEW
+                        FILE</button>
+                </article>
+            </div>
+        </section>
+
+        <section id="survival">
+            <div class="heading"><span class="code">FORM HF-SAFE</span>
+                <h2>FOREST SURVIVAL GUIDE</h2>
+            </div>
+            <div class="feature">
+                <div class="panel">
+                    <h3>Ranger Protocol</h3>
+                    <ol>
+                        <li>Do not enter closed or restricted forest areas.</li>
+                        <li>Stay on marked trails and check local weather conditions.</li>
+                        <li>Carry a charged phone, flashlight, water and a map.</li>
+                        <li>Tell someone your route and expected return time.</li>
+                        <li>If lost, stay in a safe place and contact local emergency services.</li>
+                    </ol>
+                </div>
+                <div class="panel">
+                    <h3>Archive Disclaimer</h3>
+                    <p>This is a fictional horror website. All cases, places and paranormal reports are invented for
+                        entertainment.</p>
+                    <div class="stamp">FICTIONAL RECORD</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        HAUNTED FOREST // RESTRICTED WOODLAND ARCHIVE<br>
+        FICTIONAL INCIDENT FILES • NO REAL CASE DATA<br>
+        “IF THE TREES WHISPER YOUR NAME, DO NOT FOLLOW THE VOICE.”
+    </footer>
+
+    <button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modalbox">
+            <div class="file-topline">HAUNTED FOREST // CLASSIFIED CASE RECORD <span>RESTRICTED</span></div>
+            <h2 id="modalTitle">Incident report</h2>
+            <div id="modalStory" class="case-file-content"></div>
+            <button class="btn" id="close">CLOSE CASE FILE ✕</button>
+        </div>
+    </div>
+
+    <script>
+
+        /* ================= LOADING ================= */
+
+        window.addEventListener(
+            "load",
+            function () {
+
+                setTimeout(function () {
+
+                    document.getElementById(
+                        "loading"
+                    ).style.display = "none";
+
+                }, 3200);
+
+            });
+
+
+
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalStory = document.getElementById('modalStory');
+
+        // Fictional crime case records for the six main forest incident cards.
+        const caseFiles = {
+            "The Whispering Trees": ["AK-01", "North Trail — Whispering Grove", "Arjun Mehta, 29, a forest sound-recordist documenting unusual wildlife sounds.", "Raghav Sen, a former night caretaker.", "Raghav feared Arjun had discovered evidence of an illegal operation hidden in the forest.", "Arjun was lured away from the marked trail by a recorded voice. A struggle occurred near an old tree and he was found dead the next morning.", "A damaged audio recorder, muddy boot prints, a torn caretaker badge and a recording with two voices.", "Rangers compared the audio with the caretaker's voice and traced the badge to an unused watch hut.", "SOLVED IN FICTION"],
+            "The Blackwater Lake": ["AK-02", "Blackwater Lake — East Shore", "Nisha Rao, 31, a photographer researching the lake's unusual water conditions.", "Dev Malhotra, a local boat operator who worked with Nisha.", "Dev feared Nisha would expose evidence of dangerous dumping near the lake.", "Dev arranged a night meeting, argued with Nisha on the shore and killed her before trying to stage an accidental fall into the lake.", "A broken camera strap, rope fibres from a boat, a missing memory card and conflicting statements.", "Investigators matched the rope fibres to Dev's boat and found the memory card hidden in the boathouse.", "SOLVED IN FICTION"],
+            "The Cabin at Mile 13": ["AK-03", "Mile 13 — Abandoned Ranger Cabin", "Sameer Khan, 42, a retired forest ranger who maintained old woodland maps.", "Vikram Das, a former business partner involved in an illegal land deal.", "Vikram wanted an old map proving the land had been illegally transferred.", "Vikram visited the cabin pretending to seek help. A confrontation followed; Sameer was killed and the cabin was staged to look abandoned.", "A tyre mark, half-burned map, broken watch stopped at 11:13 PM and a fingerprint on the map case.", "The surviving map markings led investigators to a second hiding place and connected Vikram to the cabin.", "SOLVED IN FICTION"],
+            "The Faceless Watcher": ["AK-04", "Old Cemetery — Northern Tree Line", "Meera Joshi, 26, a documentary photographer filming the abandoned cemetery.", "Harish Bedi, the cemetery caretaker, who wore a pale mask and dark coat to frighten visitors.", "Harish wanted to keep people away from a concealed grave and objects buried there.", "Meera followed the masked figure into the cemetery after photographing it. Harish attacked her near the tree line and hid the crime among the graves.", "A camera memory card, mask fibres on a branch, fresh soil and a key to the cemetery store.", "Photographs showed the figure entering the store; the key and fibres tied Harish to the scene.", "SOLVED IN FICTION"],
+            "The Vanishing Path": ["AK-05", "Lost Trail — Western Forest Boundary", "Kabir Sethi, 34, a hiking guide who mapped unmarked trails.", "Aman Verma, another guide familiar with the route network.", "Aman feared Kabir would expose his scheme of misleading hikers toward a restricted area containing stolen goods.", "Aman gave Kabir false directions and led him away from the main trail. A confrontation followed and Kabir was killed.", "A map with altered markings, two sets of boot prints, a snapped compass and a note in Aman's field book.", "Rangers compared the map with GPS records and followed the prints to a concealed clearing.", "SOLVED IN FICTION"],
+            "The Midnight Lantern": ["AK-06", "Watchtower Clearing — Lantern Trail", "Ishita Roy, 28, a night-shift wildlife researcher tracking nocturnal animals.", "Pratap Sen, a former watchman who used a lantern to lure people away from the watchtower.", "Pratap wanted a ledger Ishita had found, which recorded his theft of forest-station equipment.", "Pratap used a moving lantern to draw Ishita to the clearing. After an argument over the ledger, he killed her and hid the lantern near the lake.", "A lantern with a damaged handle, wax drops, a torn ledger page and watchtower log entries contradicting Pratap's alibi.", "Rangers matched the lantern to the station inventory and used the logbook to place Pratap at the clearing.", "SOLVED IN FICTION"]
+        };
+
+        function safeText(value) {
+            return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        document.querySelectorAll('.details').forEach(button => {
+            button.addEventListener('click', () => {
+                const title = button.dataset.title || 'Unclassified Forest Incident';
+                const story = button.dataset.story || 'No additional report is available.';
+                const record = caseFiles[title];
+                modalTitle.textContent = title + ' — CASE FILE';
+
+                if (record) {
+                    const labels = ['Case ID', 'Location', 'Victim / Occupation', 'Killer / Suspect', 'Why the crime happened', 'How the crime happened', 'Evidence collected', 'Police investigation', 'Case status'];
+                    const fields = record.map((value, i) => `<section class="case-file-field"><h4>${labels[i]}</h4><p>${safeText(value)}</p></section>`).join('');
+                    modalStory.innerHTML = `<div class="case-file-banner"><b>FILE TYPE:</b> FICTIONAL CRIME INVESTIGATION<br><b>CLASSIFICATION:</b> RESTRICTED ARCHIVE</div><div class="case-file-grid">${fields}</div><div class="case-file-footer">ALL PEOPLE, PLACES AND EVENTS IN THESE CRIME FILES ARE FICTIONAL.</div>`;
+                } else {
+                    modalStory.innerHTML = `<div class="case-file-banner">FOREST INCIDENT / FICTIONAL ARCHIVE</div><section class="case-file-field"><h4>Incident details</h4><p>${safeText(story)}</p></section><div class="case-file-footer">UNVERIFIED FICTIONAL HORROR ENTRY.</div>`;
+                }
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('close').addEventListener('click', closeModal);
+        modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+
+        document.getElementById('reveal').addEventListener('click', () => {
+            const note = document.getElementById('secret');
+            note.hidden = !note.hidden;
+            document.getElementById('reveal').textContent = note.hidden ? 'REVEAL CLASSIFIED NOTE' : 'HIDE CLASSIFIED NOTE';
+        });
+    </script>
+</body>
+
+</html>
